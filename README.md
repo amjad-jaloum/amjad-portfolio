@@ -1,32 +1,54 @@
-# 💼 Amjad's Developer Portfolio
+# Amjad's Developer Portfolio
 
-Welcome to my personal portfolio website! This project showcases my skills in web development, programming, and UI design. Built with HTML, CSS, and enhanced using Tailwind CSS and daisyUI, it reflects my journey as a junior developer and educator.
+Personal portfolio built with **Laravel**, **Blade**, **Tailwind CSS v4**, **daisyUI v5**, and **Alpine.js**, with a built-in static HTML exporter for **GitHub Pages**.
 
-## 🌐 Live Site
-Visit the live portfolio: [https://amjad-jaloum.github.io/amjad-portfolio/]
+## Live Site
+Visit the live portfolio: [https://amjad-jaloum.github.io/amjad-portfolio/](https://amjad-jaloum.github.io/amjad-portfolio/)
 
-## 🛠️ Tech Stack
-- **Frontend:** HTML5, Tailwind CSS, daisyUI
-- **Icons:** Font Awesome and Heroicons
-- **Deployment:** GitHub Pages
+## Architecture & Sectioning
 
-## 📌 Features
-- Responsive design for desktop and mobile
-- Semantic layout with accessible components
-- Interactive sections for projects, certifications, and contact
-- Clean typography and iconography for clarity
+All portfolio content and section order live in [`config/portfolio.php`](config/portfolio.php):
 
-## 📁 Folder Structure
-index.html ├── style.css ├── /assets │   ├── images/ │   └── icons/ └── README.md
+- **Enable / disable / reorder sections** via `config/portfolio.php` (`sections`)
+- **Add a new section** by creating a Blade view under `resources/views/sections/` and registering it in `config/portfolio.php`
+- **Update projects, skills, resumes, social links, and themes** directly in `config/portfolio.php`
 
+### Key Directories
+- `config/portfolio.php` — Centralized portfolio data & section configuration
+- `app/Http/Controllers/PortfolioController.php` — Passes enabled sections and portfolio data to the view
+- `app/Console/Commands/ExportPortfolioCommand.php` — Exports static HTML & assets for GitHub Pages (`php artisan portfolio:export`)
+- `resources/views/layouts/app.blade.php` — Base HTML layout
+- `resources/views/components/` — Reusable UI components (`navbar`, `drawer`, `project-card`, `brand`, `icon`)
+- `resources/views/sections/` — Individual page sections (`hero`, `projects`, `about`, `contact`)
+- `public/Img/` & `public/MyResumes/` — Static images and downloadable PDF resumes
 
-## ✍️ About Me
-I’m Amjad, a Computer Science graduate. I specialize in SQL Server troubleshooting, backend development, and educational content creation. I’m passionate about making programming accessible and impactful.
+## Local Development
 
-## 📬 Contact
-- **LinkedIn:** [https://www.linkedin.com/in/amjad-galaom-70079120b]
-- **Email:** amjadjaloom720@gmail.com
+```bash
+composer install
+npm install
+npm run dev
+php artisan serve
+```
 
----
+Or run Laravel's combined dev script:
+```bash
+composer dev
+```
 
-Feel free to fork, clone, or reach out if you'd like to collaborate or learn more!
+If you use Laravel Herd, the folder is automatically served as `http://amjad-portfolio.test` (just run `npm run dev` or `npm run build`).
+
+## Static Export & GitHub Pages Deployment
+
+Generate a static build locally in `dist/`:
+```bash
+php artisan portfolio:export --build
+```
+
+The repository also includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which automatically builds and deploys the exported `dist/` output to GitHub Pages whenever you push to `main` (ensure **Settings → Pages → Source** is set to **GitHub Actions**).
+
+## Tests
+
+```bash
+php artisan test
+```
